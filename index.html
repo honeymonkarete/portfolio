@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honeymon L Wilson — Operations & MIS Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e3d;
+    --navy-mid: #1a3260;
+    --blue: #2E75B6;
+    --blue-light: #5BA3E0;
+    --gold: #c9a84c;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --dark: #1a1a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 30, 61, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(46, 117, 182, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--cream);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--blue-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(46,117,182,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      linear-gradient(135deg, #0f1e3d 0%, #1a1a2e 100%);
+  }
+
+  /* Animated grid */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(46,117,182,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,117,182,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(46,117,182,0.15);
+    border: 1px solid rgba(46,117,182,0.4);
+    color: var(--blue-light);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    margin-bottom: 32px;
+    line-height: 1.6;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-title strong {
+    color: var(--blue-light);
+    font-weight: 500;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .stat {
+    text-align: left;
+  }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .stat-number span { color: var(--gold); }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    align-self: stretch;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(46,117,182,0.4);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--cream);
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--blue-light);
+    color: var(--blue-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--gold);
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 1px solid rgba(201,168,76,0.4);
+  }
+
+  .btn-gold:hover {
+    background: rgba(201,168,76,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Floating card */
+  .hero-card {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(26,50,96,0.6);
+    border: 1px solid rgba(46,117,182,0.3);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(20px);
+    width: 280px;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+
+  .hero-card-title {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 20px;
+  }
+
+  .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .award-item:last-child { border-bottom: none; }
+
+  .award-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .award-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.4;
+  }
+
+  .award-text strong {
+    color: var(--cream);
+    display: block;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    color: var(--cream);
+    margin-bottom: 60px;
+    max-width: 600px;
+    line-height: 1.2;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: rgba(15,30,61,0.5);
+    border-top: 1px solid rgba(46,117,182,0.15);
+    border-bottom: 1px solid rgba(46,117,182,0.15);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+  }
+
+  .about-text p { margin-bottom: 20px; }
+
+  .about-text strong { color: var(--cream); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .skill-pill {
+    background: rgba(46,117,182,0.12);
+    border: 1px solid rgba(46,117,182,0.25);
+    color: rgba(255,255,255,0.75);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .skill-pill:hover {
+    background: rgba(46,117,182,0.25);
+    color: var(--cream);
+    border-color: var(--blue-light);
+  }
+
+  /* ── TOOLS ── */
+  .tools-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .tool-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.2s;
+  }
+
+  .tool-badge:hover {
+    border-color: var(--blue-light);
+    color: var(--cream);
+    background: rgba(46,117,182,0.1);
+  }
+
+  .tool-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--blue) 0%, rgba(46,117,182,0.1) 100%);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 60px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -38px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid var(--dark);
+    box-shadow: 0 0 0 3px rgba(46,117,182,0.3);
+  }
+
+  .timeline-date {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 8px;
+  }
+
+  .timeline-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    background: rgba(46,117,182,0.1);
+    border: 1px solid rgba(46,117,182,0.2);
+    color: var(--blue-light);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: rgba(26,50,96,0.3);
+    border: 1px solid rgba(46,117,182,0.2);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(46,117,182,0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .project-impact {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── AWARDS ── */
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .award-card {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+  }
+
+  .award-card:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .award-card-icon { font-size: 24px; margin-bottom: 12px; }
+
+  .award-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .award-card-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .cert-card {
+    background: rgba(15,30,61,0.6);
+    border: 1px solid rgba(46,117,182,0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s;
+  }
+
+  .cert-card:hover {
+    border-color: var(--blue-light);
+    transform: translateX(4px);
+  }
+
+  .cert-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .cert-info { flex: 1; }
+
+  .cert-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 3px;
+  }
+
+  .cert-issuer {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .cert-date {
+    font-size: 11px;
+    color: var(--blue-light);
+    font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: linear-gradient(135deg, rgba(15,30,61,0.8), rgba(26,50,96,0.4));
+    border-top: 1px solid rgba(46,117,182,0.2);
+    text-align: center;
+  }
+
+  .contact-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .contact-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 48px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--navy-mid); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-card { display: none; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    section { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Honeymon <span>L</span> Wilson</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Automation & MIS Professional</div>
+
+    <h1 class="hero-name">
+      Honeymon<br><em>L Wilson</em>
+    </h1>
+
+    <p class="hero-title">
+      <strong>Senior Operations & Workflow Manager</strong><br>
+      MIS Architecture · Process Automation · AI-Powered Tools
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">9<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-number">100<span>+</span></div>
+        <div class="stat-label">Tools Built</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-number">100<span>%</span></div>
+        <div class="stat-label">On-Time Delivery</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-number">20<span>+</span></div>
+        <div class="stat-label">Team Members Led</div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="Honeymon_Wilson_Resume_2026.pdf" download class="btn-primary">
+        ↓ Download Resume
+      </a>
+      <a href="https://linkedin.com/in/honeymon-wilson-75a1b8138" target="_blank" class="btn-secondary">
+        ↗ LinkedIn Profile
+      </a>
+      <a href="#contact" class="btn-gold">
+        Get in Touch
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating awards card -->
+  <div class="hero-card">
+    <div class="hero-card-title">Recognition</div>
+    <div class="award-item">
+      <div class="award-icon">🏆</div>
+      <div class="award-text">
+        <strong>Above & Beyond Development Award</strong>
+        Williams Lea · Signed by CEO Clare Hart · Q2 2024
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">🏆</div>
+      <div class="award-text">
+        <strong>Innovation Value Player Award (×2)</strong>
+        RR Donnelley · Signed by VP Arun Prasad Varma
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">📊</div>
+      <div class="award-text">
+        <strong>Excel Specialist</strong>
+        Microsoft · Perfect Score 1000/1000
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Builder. Leader. Problem Solver.</div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a Senior Operations and Workflow professional with <strong>9+ years of experience</strong> delivering high-stakes projects for global Tier-1 financial institutions — Goldman Sachs and Deutsche Bank. I don't just manage processes. I rebuild them.
+      </p>
+      <p>
+        Over my career I've built <strong>100+ automation tools</strong> across VBA, Excel, Python, and MS Access — tools that are still running in production years after I moved on. One macro I built in 2018 is still being used by new joiners at RR Donnelley today, trained on it as a standard tool.
+      </p>
+      <p>
+        I combine <strong>deep technical ability</strong> with <strong>genuine leadership</strong> — I've managed teams of 20+ across 24/7 global delivery models, maintained 100% on-time delivery, and been recognised with CEO and VP-signed awards for results that outlast my presence.
+      </p>
+      <p>
+        Currently building at the intersection of operations, AI, and automation — including a <strong>PowerPoint-native AI headshot normalisation tool</strong> using MediaPipe and Flask.
+      </p>
+    </div>
+
+    <div>
+      <div class="section-label" style="margin-bottom: 20px;">Core Skills</div>
+      <div class="skills-grid">
+        <div class="skill-pill">Workflow Management</div>
+        <div class="skill-pill">MIS & Dashboards</div>
+        <div class="skill-pill">VBA Automation</div>
+        <div class="skill-pill">Python & Flask</div>
+        <div class="skill-pill">MS Access & SQL</div>
+        <div class="skill-pill">Team Leadership</div>
+        <div class="skill-pill">Process Engineering</div>
+        <div class="skill-pill">Client Management</div>
+        <div class="skill-pill">Adobe Workfront</div>
+        <div class="skill-pill">AI & MediaPipe</div>
+        <div class="skill-pill">PowerPoint</div>
+        <div class="skill-pill">SLA Compliance</div>
+      </div>
+
+      <div class="section-label" style="margin-top: 32px; margin-bottom: 16px;">Tech Stack</div>
+      <div class="tools-row">
+        <div class="tool-badge"><div class="tool-dot" style="background:#1e7a3e"></div>Excel</div>
+        <div class="tool-badge"><div class="tool-dot" style="background:#f7d44c"></div>Python</div>
+        <div class="tool-badge"><div class="tool-dot" style="background:#c03d3d"></div>VBA</div>
+        <div class="tool-badge"><div class="tool-dot" style="background:#c03d8a"></div>MS Access</div>
+        <div class="tool-badge"><div class="tool-dot" style="background:#3d78c0"></div>SQL</div>
+        <div class="tool-badge"><div class="tool-dot" style="background:#7a3dc0"></div>Streamlit</div>
+        <div class="tool-badge"><div class="tool-dot" style="background:#2E75B6"></div>Flask</div>
+        <div class="tool-badge"><div class="tool-dot" style="background:#e05a1e"></div>PowerPoint</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career Journey</div>
+  <div class="section-title">9 Years of Building Things That Last</div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2025 – Present</div>
+      <div class="timeline-role">Senior Workflow Coordinator & MIS</div>
+      <div class="timeline-company">Integreon · Mumbai, Maharashtra</div>
+      <div class="timeline-desc">Managing end-to-end project delivery for global Tier-1 financial services accounts. Built executive MIS dashboards tracking 10,844+ jobs with multi-timezone visibility. Built estimation tracker and Python automation scripts.</div>
+      <div class="timeline-tags">
+        <span class="tag">Adobe Workfront</span>
+        <span class="tag">MIS Dashboards</span>
+        <span class="tag">Python</span>
+        <span class="tag">VBA</span>
+        <span class="tag">Process Improvement</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Oct 2024 – Sep 2025</div>
+      <div class="timeline-role">Workflow Coordinator</div>
+      <div class="timeline-company">Hawk Sparks Design Studio · Cochin, Kerala</div>
+      <div class="timeline-desc">Managed 100+ client accounts. Built an AI-powered headshot normalisation application using MediaPipe Face Mesh, Python, Streamlit, and rembg — the precursor to the PowerPoint-native version.</div>
+      <div class="timeline-tags">
+        <span class="tag">Python</span>
+        <span class="tag">MediaPipe</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">AI Tools</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Jun 2023 – Aug 2024</div>
+      <div class="timeline-role">Associate Client Manager</div>
+      <div class="timeline-company">Williams Lea · Kochi, Kerala</div>
+      <div class="timeline-desc">Led 20+ member team for Goldman Sachs and Deutsche Bank accounts. Built shift-end report automation (30 min → 5 min per shift), packaging tracker rebuild, and a cross-location capacity & queue management system with productivity leakage analytics. Awarded CEO-signed Above & Beyond Development Award.</div>
+      <div class="timeline-tags">
+        <span class="tag">Team Leadership</span>
+        <span class="tag">Goldman Sachs</span>
+        <span class="tag">Deutsche Bank</span>
+        <span class="tag">VBA</span>
+        <span class="tag">OneDrive</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Jul 2022 – Jun 2023</div>
+      <div class="timeline-role">Global Workflow Coordinator</div>
+      <div class="timeline-company">Williams Lea · Kochi, Kerala</div>
+      <div class="timeline-desc">Built integrated GWFC automation system: daily intake tracker, automated EOC report generation and email dispatch, MS Access backend. Reduced 30-min per-person EOC task to under 1 minute — saving 8 hours of manual work every day. Still running today.</div>
+      <div class="timeline-tags">
+        <span class="tag">VBA</span>
+        <span class="tag">MS Access</span>
+        <span class="tag">SQL</span>
+        <span class="tag">8hrs/day saved</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Mar 2021 – Jun 2022</div>
+      <div class="timeline-role">Senior Presentation Specialist</div>
+      <div class="timeline-company">Williams Lea · Kochi, Kerala</div>
+      <div class="timeline-desc">Built 38-macro PowerPoint add-in suite for the Reptrack team — conditional formatting, significance testing, chart data extraction, select-by-similarity, QC stickers, usage logging. Conditional formatting macro reduced a 2-hour manual task to one click.</div>
+      <div class="timeline-tags">
+        <span class="tag">VBA</span>
+        <span class="tag">PowerPoint</span>
+        <span class="tag">38 Macros</span>
+        <span class="tag">Reptrack</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Nov 2016 – Mar 2021</div>
+      <div class="timeline-role">Document Specialist → Senior MIS Associate</div>
+      <div class="timeline-company">RR Donnelley · Trivandrum, Kerala</div>
+      <div class="timeline-desc">Built 42-macro PowerPoint add-in suite (Macro Honey) deployed globally — still in use 5+ years later. Built role-based workflow management application in Access/VBA/SQL. Won Innovation Value Player Award twice, signed by VP of Operations.</div>
+      <div class="timeline-tags">
+        <span class="tag">42 Macros</span>
+        <span class="tag">MS Access</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Global Deployment</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: rgba(15,30,61,0.4); border-top: 1px solid rgba(46,117,182,0.15); border-bottom: 1px solid rgba(46,117,182,0.15);">
+  <div class="section-label">Signature Work</div>
+  <div class="section-title">Tools That Outlive My Presence</div>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">⚙️</div>
+      <div class="project-name">Macro Honey v18</div>
+      <div class="project-impact">42 macros · Still running 5+ years later</div>
+      <div class="project-desc">A complete PowerPoint automation add-in suite built at RR Donnelley — deployed across all India offices and London. Version 18 was the last published. New joiners who never met me are trained on it today. A designer found it on their first week at a new company years later.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🔄</div>
+      <div class="project-name">GWFC Operations System</div>
+      <div class="project-impact">8 hours saved daily · Still in production</div>
+      <div class="project-desc">VBA + MS Access integrated system for global workflow coordination. Automated EOC reporting, email dispatch, and monthly reporting. Reduced a 30-minute per-coordinator task to under 1 minute. Built for Williams Lea — still running years later.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🧠</div>
+      <div class="project-name">AI Headshot Cropper</div>
+      <div class="project-impact">PowerPoint-native · Runs fully offline</div>
+      <div class="project-desc">A PowerPoint VBA macro calls a local Python Flask API running Google MediaPipe face detection. Automatically normalises head size and framing across batch headshots and replaces shapes in-place — no exporting, no switching apps. Built in a year of thinking.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">📊</div>
+      <div class="project-name">Capacity & Queue Manager</div>
+      <div class="project-impact">Eliminated cross-location coordination friction</div>
+      <div class="project-desc">Designers self-enter their next job pickup across locations. Coordinators assign deadlines without calling or chasing. Added first-job-start-time analytics per designer for productivity leakage analysis. Built at Williams Lea ACM.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🗄️</div>
+      <div class="project-name">Role-Based Workflow App</div>
+      <div class="project-impact">MS Access · VBA · SQL · 3 user roles</div>
+      <div class="project-desc">Full operations management application with Designer, QC, and FD views. Automated email composition, time tracking, error scoring, and report generation. Built at RRD — never deployed due to onshore approval constraints, but the thinking lives in every system since.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">Recognition</div>
+  <div class="section-title">Awards & Certifications</div>
+
+  <div class="awards-grid" style="margin-bottom: 60px;">
+    <div class="award-card">
+      <div class="award-card-icon">🏆</div>
+      <div class="award-card-title">Above & Beyond Development Award</div>
+      <div class="award-card-sub">Williams Lea · Q2 2024 · Signed by CEO Clare Hart · Nominated by LakshmiNarayanan S & Kiran M</div>
+    </div>
+    <div class="award-card">
+      <div class="award-card-icon">🏆</div>
+      <div class="award-card-title">Above & Beyond Award</div>
+      <div class="award-card-sub">Williams Lea · 2023 · Peer-nominated by team</div>
+    </div>
+    <div class="award-card">
+      <div class="award-card-icon">🏆</div>
+      <div class="award-card-title">Innovation Value Player Award ×2</div>
+      <div class="award-card-sub">RR Donnelley · 2018 & 2019 · Signed by VP of Operations Arun Prasad Varma</div>
+    </div>
+    <div class="award-card">
+      <div class="award-card-icon">🏆</div>
+      <div class="award-card-title">Best Performer (Quality) Award</div>
+      <div class="award-card-sub">RR Donnelley · 2019 · Sustained delivery excellence</div>
+    </div>
+    <div class="award-card">
+      <div class="award-card-icon">🏆</div>
+      <div class="award-card-title">Award for Automation</div>
+      <div class="award-card-sub">RR Donnelley · 2020 · For firm-wide automation contributions</div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-bottom: 20px;">Certifications</div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon" style="background: rgba(201,168,76,0.15);">📋</div>
+      <div class="cert-info">
+        <div class="cert-name">Project Management Pro</div>
+        <div class="cert-issuer">KPMG · In Progress</div>
+      </div>
+      <div class="cert-date">2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background: rgba(0,120,212,0.15);">🤖</div>
+      <div class="cert-info">
+        <div class="cert-name">Responsible Generative AI</div>
+        <div class="cert-issuer">Microsoft Azure AI Foundry</div>
+      </div>
+      <div class="cert-date">Jan 2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background: rgba(46,117,182,0.15);">🧠</div>
+      <div class="cert-info">
+        <div class="cert-name">AI Evaluation Expert</div>
+        <div class="cert-issuer">Deccan AI Experts · Active Pool</div>
+      </div>
+      <div class="cert-date">Mar 2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background: rgba(30,122,62,0.15);">📊</div>
+      <div class="cert-info">
+        <div class="cert-name">Excel Expert (887/1000)</div>
+        <div class="cert-issuer">Microsoft Office Specialist</div>
+      </div>
+      <div class="cert-date">Dec 2023</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background: rgba(30,122,62,0.15);">⭐</div>
+      <div class="cert-info">
+        <div class="cert-name">Excel Specialist — Perfect Score</div>
+        <div class="cert-issuer">Microsoft · 1000/1000</div>
+      </div>
+      <div class="cert-date">Jun 2023</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background: rgba(224,90,30,0.15);">📑</div>
+      <div class="cert-info">
+        <div class="cert-name">PowerPoint Specialist (871/1000)</div>
+        <div class="cert-issuer">Microsoft Office Specialist</div>
+      </div>
+      <div class="cert-date">Jun 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="contact-title">Let's Work Together</h2>
+  <p class="contact-sub">Senior Operations & MIS Professional<br>Mumbai, Maharashtra</p>
+
+  <div class="contact-links">
+    <a href="mailto:honeymonkarete@gmail.com" class="btn-primary">
+      ✉ honeymonkarete@gmail.com
+    </a>
+    <a href="https://linkedin.com/in/honeymon-wilson-75a1b8138" target="_blank" class="btn-secondary">
+      ↗ LinkedIn Profile
+    </a>
+    <a href="Honeymon_Wilson_Resume_2026.pdf" download class="btn-gold">
+      ↓ Download Resume
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 Honeymon L Wilson. Built with intent.</div>
+  <div>Mumbai → Kerala · +91 9633 954 777</div>
+</footer>
+
+</body>
+</html>
